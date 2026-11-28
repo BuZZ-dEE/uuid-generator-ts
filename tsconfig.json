@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-    "module": "ES2020",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "target": "es6",
     "declaration": true,
     "sourceMap": true,

@@ -40,5 +40,8 @@ jobs:
       - name: Build
         run: pnpm run build
 
+      - name: Verify package loads in Node.js
+        run: pnpm run test:package
+
       - name: Test
         run: pnpm run test

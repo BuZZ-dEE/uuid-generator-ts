@@ -1,1 +1,1 @@
-export {UUID} from './uuid';
+export {UUID} from './uuid.js';

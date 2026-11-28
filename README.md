@@ -20,6 +20,8 @@ A small TypeScript UUID utility for creating, validating, converting, and compar
 - Convert dash-free UUID strings back to canonical dashed UUID strings.
 - Compare UUID instances and strings.
 - Includes TypeScript declarations and source maps.
+- Ships as an ES module (`"type": "module"`) with a published `exports` map.
+- Uses no Node.js built-ins, so it also runs in browsers and other JS runtimes.
 
 ## Installation
 
@@ -34,6 +36,20 @@ pnpm add uuid-generator-ts
 ```sh
 yarn add uuid-generator-ts
 ```
+
+## Requirements
+
+ES modules only. Import it, do not `require()` it:
+
+```typescript
+import {UUID} from 'uuid-generator-ts';
+```
+
+- Node.js 20 or newer. Node 20 is the floor because the package relies on the global
+  Web Crypto API (`globalThis.crypto.randomUUID`), which older Node versions do not
+  expose.
+- Browsers and bundlers work out of the box: the code imports no Node.js modules and only
+  touches `globalThis.crypto` / `globalThis.performance`.
 
 ## Usage
 
@@ -225,6 +241,12 @@ Build TypeScript output:
 pnpm run build
 ```
 
+Verify the built package loads in Node.js (needs a build first):
+
+```sh
+pnpm run test:package
+```
+
 Run tests with coverage:
 
 ```sh
@@ -233,7 +255,8 @@ pnpm run test
 
 ## CI and Publishing
 
-GitHub Actions runs linting, building, and tests for pushes to `main` and pull requests.
+GitHub Actions runs linting, building, the package load check, and tests for pushes to
+`main` and pull requests.
 
 Publishing to npm is handled by a separate workflow and only runs for version tags matching `v*.*.*`, for example:
 
