@@ -1,6 +1,6 @@
 {
   "name": "uuid-generator-ts",
-  "version": "2.1.0",
+  "version": "3.0.0",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -56,13 +56,17 @@
     "typescript": "6.0.3"
   },
   "jest": {
-    "testMatch": ["**/src/**/*.spec.ts"],
+    "testMatch": [
+      "**/src/**/*.spec.ts"
+    ],
     "transform": {
       "^.+\\.tsx?$": [
         "ts-jest",
         {
           "diagnostics": {
-            "ignoreCodes": [151002]
+            "ignoreCodes": [
+              151002
+            ]
           }
         }
       ]
