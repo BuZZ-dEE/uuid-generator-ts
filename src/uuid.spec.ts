@@ -120,6 +120,26 @@ describe('test throw uuid parse error', () => {
   });
 });
 
+/**
+ * Replaces a global for the duration of the callback and restores the original
+ * property descriptor afterwards, so later tests never inherit a mocked global.
+ */
+const withGlobal = (
+  name: 'crypto' | 'performance',
+  value: unknown,
+  run: () => void,
+) => {
+  const original = Object.getOwnPropertyDescriptor(globalThis, name);
+  Object.defineProperty(globalThis, name, {value, configurable: true});
+  try {
+    run();
+  } finally {
+    if (original) {
+      Object.defineProperty(globalThis, name, original);
+    }
+  }
+};
+
 describe('createUUID should be return a valid uuid string', () => {
   it('should use crypto.randomUUID if available', () => {
     const randomUUID = jest.spyOn(globalThis.crypto, 'randomUUID');
@@ -186,6 +206,43 @@ describe('createUUID should be return a valid uuid string', () => {
       value: originalGetRandomValues,
       configurable: true,
     });
+  });
+
+  it('should use Math.random if crypto is not available at all', () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+
+    withGlobal('crypto', undefined, () => {
+      expect(UUID.isValidUUID(UUID.createUUID())).toEqual(true);
+    });
+
+    expect(random).toHaveBeenCalled();
+    random.mockRestore();
+  });
+
+  it('should add the high-precision timer if performance is available', () => {
+    const now = jest.spyOn(globalThis.performance, 'now');
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+
+    withGlobal('crypto', undefined, () => {
+      expect(UUID.isValidUUID(UUID.createUUID())).toEqual(true);
+    });
+
+    expect(now).toHaveBeenCalledTimes(1);
+    now.mockRestore();
+    random.mockRestore();
+  });
+
+  it('should create a valid uuid without crypto and without performance', () => {
+    const random = jest.spyOn(Math, 'random').mockReturnValue(0.5);
+
+    withGlobal('crypto', undefined, () => {
+      withGlobal('performance', undefined, () => {
+        expect(UUID.isValidUUID(UUID.createUUID())).toEqual(true);
+      });
+    });
+
+    expect(random).toHaveBeenCalled();
+    random.mockRestore();
   });
 
   it('should create an valid uuid string', () => {
