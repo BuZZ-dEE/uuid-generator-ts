@@ -1,4 +1,4 @@
-import {UUIDError} from './uuiderror';
+import {UUIDError} from './uuiderror.js';
 
 export type UUIDString = `${string}-${string}-${string}-${string}-${string}`;
 

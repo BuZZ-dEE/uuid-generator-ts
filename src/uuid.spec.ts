@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 
-import {UUID} from './uuid';
-import {UUIDError} from './uuiderror';
+import {UUID} from './uuid.js';
+import {UUIDError} from './uuiderror.js';
 
 describe('isValidUUID function', () => {
   it('should return true if it is an uuid', () => {
